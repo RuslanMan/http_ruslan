@@ -1,5 +1,17 @@
 package main
 
-func main() {
+import (
+	"log"
+	"os"
 
+	"github.com/Yandex-Practicum/go1fl-sprint6-final/internal/server"
+)
+
+func main() {
+	logger := log.New(os.Stderr, "", log.LstdFlags)
+
+	app := server.StartServer(logger)
+
+	logger.Println("server start")
+	log.Fatal(app.Start())
 }
